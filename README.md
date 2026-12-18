@@ -36,25 +36,45 @@ protected:
     double popularity;
 
 public:
+    // Конструктор базового класса: инициализирует название, число игроков и рейтинг популярности.
     Sport(const string& n, int p, double pop) : name(n), players(p), popularity(pop) {}
+
+    // Виртуальный деструктор: обеспечивает корректное удаление объектов наследников по указателю на Sport.
     virtual ~Sport() {}
 
+    // Возвращает название вида спорта.
     string getName() const { return name; }
+
+    // Возвращает количество игроков.
     int getPlayers() const { return players; }
+
+    // Возвращает рейтинг популярности.
     double getPopularity() const { return popularity; }
 
+    // Чисто виртуальный метод: возвращает строковый код типа спорта (делает класс абстрактным).
     virtual string getType() const = 0;
+
+    // Чисто виртуальный метод: выводит информацию о виде спорта в консоль.
     virtual void print() const = 0;
+
+    // Чисто виртуальный метод: формирует текстовую строку для сохранения в файл.
     virtual string toLine() const = 0;
 };
 
 class Football : public Sport {
 public:
+    // Конструктор футбола: передаёт общие поля в конструктор Sport.
     Football(const string& n, int p, double pop) : Sport(n, p, pop) {}
+
+    // Возвращает идентификатор типа "Football".
     string getType() const override { return "Football"; }
+
+    // Выводит описание футбола в консоль.
     void print() const override {
         cout << "[Футбол] " << name << ", игроков: " << players << ", популярность: " << popularity << "\n";
     }
+
+    // Сериализует объект футбола в строку с префиксом FOOTBALL.
     string toLine() const override {
         return "FOOTBALL " + name + " " + to_string(players) + " " + to_string(popularity);
     }
@@ -62,11 +82,18 @@ public:
 
 class Basketball : public Sport {
 public:
+    // Конструктор баскетбола: передаёт общие поля в конструктор Sport.
     Basketball(const string& n, int p, double pop) : Sport(n, p, pop) {}
+
+    // Возвращает идентификатор типа "Basketball".
     string getType() const override { return "Basketball"; }
+
+    // Выводит описание баскетбола в консоль.
     void print() const override {
         cout << "[Баскетбол] " << name << ", игроков: " << players << ", популярность: " << popularity << "\n";
     }
+
+    // Сериализует объект баскетбола в строку с префиксом BASKETBALL.
     string toLine() const override {
         return "BASKETBALL " + name + " " + to_string(players) + " " + to_string(popularity);
     }
@@ -74,16 +101,24 @@ public:
 
 class Tennis : public Sport {
 public:
+    // Конструктор тенниса: передаёт общие поля в конструктор Sport.
     Tennis(const string& n, int p, double pop) : Sport(n, p, pop) {}
+
+    // Возвращает идентификатор типа "Tennis".
     string getType() const override { return "Tennis"; }
+
+    // Выводит описание тенниса в консоль.
     void print() const override {
         cout << "[Теннис] " << name << ", игроков: " << players << ", популярность: " << popularity << "\n";
     }
+
+    // Сериализует объект тенниса в строку с префиксом TENNIS.
     string toLine() const override {
         return "TENNIS " + name + " " + to_string(players) + " " + to_string(popularity);
     }
 };
 
+// Сохраняет количество элементов и каждую запись из вектора в текстовый файл; при ошибке открытия кидает исключение.
 void saveFile(const vector<Sport*>& items, const string& file) {
     ofstream out(file);
     if (!out) throw runtime_error("Не удалось открыть файл для записи");
@@ -91,6 +126,7 @@ void saveFile(const vector<Sport*>& items, const string& file) {
     for (const Sport* s : items) out << s->toLine() << "\n";
 }
 
+// Загружает список видов спорта из файла, предварительно освобождая старые объекты в векторе.
 void loadFile(vector<Sport*>& items, const string& file) {
     ifstream in(file);
     if (!in) throw runtime_error("Не удалось открыть файл для чтения");
@@ -110,6 +146,7 @@ void loadFile(vector<Sport*>& items, const string& file) {
     }
 }
 
+// Точка входа: создаёт стартовый набор объектов, запускает меню действий и освобождает память при выходе.
 int main() {
     setlocale(LC_ALL, "ru");
 
